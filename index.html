@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="pt-BR" style="--pk: 44px;"><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="description" content="Lopes Glass: treinamento e consultoria para otimizar os processos de inspeção de embalagens de vidro. Atendimento em todo o Brasil e no mundo.">
+<style>
+/* ===== Animação da garrafa no scroll ===== */
+.seq{position:relative;height:340vh;margin:6px 0}
+.seq .palco{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:24px;background:#041a3a;border:1px solid var(--line)}
+.seq canvas{position:relative;z-index:2;width:min(100%,calc(100svh * 1.6));height:auto;-webkit-mask-image:radial-gradient(75% 80% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(75% 80% at 50% 50%,#000 60%,transparent 100%)}
+.seq-head{position:absolute;z-index:4;left:28px;top:26px;max-width:min(420px,calc(100% - 56px))}
+.seq-head .lb{display:block;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.seq-head h2{margin:0;font:700 clamp(22px,2.6vw,34px)/1.05 var(--f-disp);color:#fff}
+.faixa{position:absolute;z-index:1;top:50%;left:0;white-space:nowrap;font:700 clamp(70px,13vw,190px)/1 var(--f-disp);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(64,198,243,.14);transform:translateY(-50%)}
+.rotulo{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;font:600 14px/1.2 var(--f-body);color:#fff;background:rgba(3,14,30,.7);backdrop-filter:blur(8px);border:1px solid rgba(64,198,243,.45);padding:10px 16px;border-radius:999px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.rotulo b{font:600 12px/1 var(--f-mono);color:var(--ph)}
+.rotulo.on{opacity:1;transform:none}
+.r1{left:7%;top:28%}.r2{right:7%;top:38%}.r3{left:7%;top:58%}.r4{right:7%;top:72%}
+.seq-bar{position:absolute;z-index:4;left:28px;right:28px;bottom:22px;height:2px;background:rgba(160,205,240,.16);border-radius:2px;overflow:hidden}
+.seq-bar i{display:block;height:100%;width:0;background:var(--cy-hi);box-shadow:0 0 10px var(--cy-hi)}
+@media (max-width:720px){
+  .seq{height:300vh}
+  .seq canvas{width:175%;max-width:none;flex:none}
+  .seq-head{left:16px;top:18px}
+  .rotulo{font-size:12px;padding:7px 11px}
+  .r1{left:4%;top:auto;bottom:30%}.r2{right:4%;top:auto;bottom:24%}.r3{left:4%;top:auto;bottom:18%}.r4{right:4%;top:auto;bottom:12%}
+  .seq-bar{left:16px;right:16px}
+}
+@media (prefers-reduced-motion:reduce){.rotulo{transition:none}}
+</style>
+<title>Lopes Glass · Demonstração</title>
+<link rel="icon" href="media/logo-lopes-glass-horizontal.png" type="image/png">
+<link rel="stylesheet" href="idiomas.css">
+<script defer src="idiomas.js"></script>
+</head><body>
+<div class="idioma" hidden>
+  <img src="media/bandeira-br.png" width="21" height="14" alt="">
+  <label for="idioma">Idioma</label>
+  <select id="idioma">
+    <option value="pt-BR" lang="pt-BR">Português</option>
+    <option value="en" lang="en">English</option>
+    <option value="es" lang="es">Español</option>
+  </select>
+</div>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{text-wrap:balance}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.ico{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;cursor:pointer;border:0;white-space:nowrap}
+.btn .ico{width:19px;height:19px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bar)}
+.picker{position:sticky;top:env(safe-area-inset-top,0px);z-index:29;background:var(--bar);color:#fff}
+.picker .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-block:11px}
+.picker b{font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.picker span{font-size:13px;opacity:.75}
+.nav{position:relative;z-index:5}
+.nav .brand{display:flex;align-items:center;text-decoration:none}
+.nav .brand img{display:block;height:auto}
+.nav ul{display:flex;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;text-decoration:none}
+.nav .burger{display:none;background:none;border:1px solid currentColor;color:inherit;border-radius:8px;width:44px;height:40px;cursor:pointer}
+.nav .burger svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none}
+.media{position:relative;overflow:hidden;background:#020a14}
+.media video,.media .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media .scene{display:none}
+.media.no-video video{display:none}
+.media.no-video .scene{display:block}
+.media .pause{position:absolute;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(2,10,20,.6);color:#fff;display:grid;place-items:center;cursor:pointer}
+.media .pause svg{width:18px;height:18px;fill:currentColor}
+.media .tag{position:absolute;z-index:3;font:600 11px/1.3 var(--f-mono);letter-spacing:.06em;color:#cfe7f5;background:rgba(2,10,20,.7);padding:6px 9px;border-radius:4px;max-width:calc(100% - 90px)}
+.scene .belt{animation:belt 9s linear infinite}
+.scene .beam{animation:beam 1.8s ease-in-out infinite alternate}
+.paused .scene .belt,.paused .scene .beam{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-200px)}}
+@keyframes beam{from{opacity:.35}to{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.scene .belt,.scene .beam{animation:none}}
+.photo{position:relative;aspect-ratio:4/3;max-width:100%;overflow:hidden;display:grid;place-items:center;text-align:center;padding:18px;font:500 13px/1.45 var(--f-mono)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sub{padding-block:28px 72px}
+.crumb{font:500 13px var(--f-mono);margin:0 0 26px}
+.crumb a{text-decoration:none}
+.sub-head{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.sub-head .k{font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.sub-head .lead{font-size:18px;max-width:52ch;margin:0 0 26px}
+.uv-logo{width:min(220px,60%);height:auto;display:block}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.blocks article{display:flex;flex-direction:column;gap:8px;min-width:0}
+.blocks h3,.blocks p{margin:0}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.flow li{counter-increment:s;min-width:0}
+.flow li::before{content:counter(s,decimal-leading-zero);display:block;font:700 13px var(--f-mono);margin-bottom:10px}
+.flow b{display:block;margin-bottom:4px}
+.flow span{font-size:14px}
+.note{font:13px/1.5 var(--f-mono);margin:14px 0 0;max-width:80ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font:600 13px var(--f-body);padding:7px 12px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.more a{display:flex;align-items:center;gap:12px;padding:16px;text-decoration:none}
+.more a .go{margin-left:auto}
+.cta-box{margin-top:60px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta-box h2{margin:0;max-width:22ch}
+.cta-box p{margin:8px 0 0}
+.fab{position:fixed;z-index:20;right:max(16px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fab .ico{width:28px;height:28px}
+@media (max-width:900px){
+  .nav .burger{display:grid;place-items:center}
+  .nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));z-index:6}
+  .nav.open ul{display:flex}
+  .nav ul a{padding:13px 4px}
+  .nav .cta{display:none}
+  .sub-head{grid-template-columns:1fr}
+  .blocks{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){.flow{grid-template-columns:1fr}.btn{white-space:normal;text-align:center}.picker span{display:none}}
+
+/* Modelo D · Painel de Operação: fundo azul-marinho com cara de tela de máquina. Menu flutuante em cápsula branca e a página inicial montada como um painel de blocos, com o vídeo no bloco maior. */
+:root{
+  --bg:#041a3a; --bg2:#062b5f; --tile:#0a3169; --tile2:#0e3b7c; --line:rgba(160,205,240,.16); --fg:#eaf3fb; --mute:#a3bad3;
+  --cy:#00a6e0; --cy-hi:#40c6f3; --white:#ffffff; --navy:#062b5f; --ph:#ffc857; --bar:#021127;
+  --f-disp:"Chakra Petch","Arial Narrow",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body)}
+:focus-visible{outline:2px solid var(--cy-hi);outline-offset:3px}
+.ph{font-family:var(--f-mono);font-size:.86em;color:var(--ph)}
+.site{background:radial-gradient(circle at 1px 1px,rgba(160,205,240,.10) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,var(--bg2),var(--bg) 60%);min-height:60vh;padding-bottom:40px}
+.nav{padding-top:18px;padding-bottom:10px}
+.nav>.in{display:flex;align-items:center;gap:10px;background:var(--white);color:var(--navy);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.nav .brand{margin-right:auto}
+.nav .brand img{width:158px}
+.nav ul{gap:2px}
+.nav ul a{font:600 15px/1 var(--f-disp);padding:11px 14px;border-radius:999px;color:#38557a}
+.nav ul a:hover{color:var(--navy);background:#eaf1f8}
+.nav ul a[aria-current="true"]{background:var(--navy);color:#fff}
+.btn{font:600 15px/1 var(--f-disp);letter-spacing:.02em;padding:15px 22px;border-radius:999px;background:var(--cy);color:#00182d}
+.btn:hover{background:var(--cy-hi)}
+.btn.nv{background:var(--navy);color:#fff}
+.btn.nv:hover{background:var(--tile2)}
+.btn.ol{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.nav .burger{border-radius:999px}
+.status{display:flex;flex-wrap:wrap;gap:6px 22px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-block:14px 16px}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);margin-right:8px;vertical-align:1px}
+/* painel */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.t{position:relative;border-radius:24px;padding:26px;background:var(--tile);border:1px solid var(--line);min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+a.t{transition:border-color .15s,transform .15s}
+a.t:hover,a.t:focus-visible{border-color:var(--cy);transform:translateY(-2px)}
+.t .lb{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.t h2,.t h3{margin:0;font-family:var(--f-disp);font-weight:700;line-height:1.05}
+.t h3{font-size:24px}
+.t p{margin:0;color:var(--mute);font-size:15px}
+.t .go{margin-top:auto;padding-top:8px;font:600 14px var(--f-disp);color:var(--cy-hi)}
+.t .ico{color:var(--cy-hi);width:34px;height:34px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.t-video{grid-row:span 2;padding:0;min-height:520px}
+.t-video .media{position:absolute;inset:0}
+.t-video .tag{left:18px;bottom:18px}
+.t-video .pause{right:18px;bottom:18px}
+.t-video .live{position:absolute;z-index:3;left:18px;top:18px;font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(2,10,20,.6);padding:8px 11px;border-radius:999px}
+.t-video .live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5a5a;margin-right:8px;vertical-align:1px}
+.t-title{background:var(--white);color:var(--navy);border:0}
+.t-title .lb{color:#4b6a90}
+.t-title h1{margin:4px 0 6px;font:700 clamp(28px,2.7vw,40px)/1.04 var(--f-disp);letter-spacing:-.01em}
+.t-title h1 em{font-style:normal;color:#0088ba}
+.t-title p{color:#3f5b7f}
+.t-title .row{margin-top:auto;padding-top:8px}
+.t-uv{background:var(--cy);color:#00182d;border:0;flex-direction:row;align-items:center;gap:18px}
+.t-uv .lb{color:#003654}
+.t-uv .lg{width:92px;height:92px;flex:none;border-radius:20px;background:#fff;display:grid;place-items:center;padding:10px}
+.t-uv .lg img{width:100%;height:auto}
+.t-uv h3{font-size:26px}
+.t-uv p{color:#00324f}
+.t-uv .go{color:#00182d}
+.t-uv>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.readout div{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.readout span{display:block;font:500 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.readout b{font:600 15px/1.3 var(--f-body)}
+.eq{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.eq a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line);text-decoration:none}
+.eq a:hover{border-color:var(--cy)}
+.eq i{width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.eq b{font:700 18px/1.1 var(--f-disp)}
+.eq small{display:block;font:500 12px var(--f-body);color:var(--mute);margin-top:3px}
+.eq .ar{font:600 13px var(--f-mono);color:var(--cy-hi)}
+.t .bn{font:11px/1.5 var(--f-mono);color:var(--mute);margin:4px 0 0}
+.t-contato{background:linear-gradient(120deg,var(--cy),#0079b8);border:0;color:#00182d;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:34px}
+.t-contato h2{font-size:clamp(28px,3.6vw,46px);max-width:16ch}
+.t-contato .lb{color:#003654}
+.t-contato .ch{display:flex;flex-wrap:wrap;gap:10px}
+.t-contato .ch a,.t-contato .ch div{display:flex;align-items:center;gap:12px;background:var(--white);color:var(--navy);padding:14px 18px;border-radius:18px;text-decoration:none;min-width:0}
+.t-contato .ch .ico{color:#0088ba;width:26px;height:26px}
+.t-contato .ch small{display:block;font:500 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#4b6a90}
+.t-contato .ch b{font:700 16px var(--f-disp)}
+.t-contato .ph{color:#8f5400;background:#fff1cf;padding:0 .25em;border-radius:3px}
+.foot .in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;padding-block:26px 10px;color:var(--mute);font-size:14px}
+.foot .wm{display:inline-flex;background:#fff;border-radius:999px;padding:8px 16px}
+.foot .wm img{width:140px;height:auto;display:block}
+.fab{background:var(--cy);color:#00182d;border-radius:18px}
+/* internas */
+.crumb{color:var(--mute)}
+.crumb a:hover{color:var(--cy-hi)}
+.sub-head{gap:14px;align-items:stretch}
+.sub-head>div:first-child{background:var(--white);color:var(--navy);border-radius:24px;padding:clamp(24px,4vw,44px)}
+.sub-head .k{color:#0088ba}
+.sub-head h1{margin:.4em 0 .35em;font:700 clamp(32px,4.6vw,58px)/1 var(--f-disp);letter-spacing:-.01em}
+.sub-head .lead{color:#3f5b7f}
+.sub-head .btn{background:var(--navy);color:#fff}
+.sub .photo{aspect-ratio:auto;min-height:260px;border-radius:24px;background:repeating-linear-gradient(135deg,var(--tile) 0 12px,#0c3672 12px 24px);border:1px solid var(--line);color:var(--mute)}
+.sub .uvwrap{border-radius:24px;background:var(--cy);display:grid;place-items:center;padding:30px}
+.sub .uvwrap .uv-logo{background:#fff;border-radius:28px;padding:24px;width:min(230px,70%)}
+.blocks{gap:14px;margin-top:14px}
+.blocks article{background:var(--tile);border:1px solid var(--line);border-radius:24px;padding:24px}
+.blocks .ico{color:var(--cy-hi)}
+.blocks h3{font:700 21px/1.1 var(--f-disp)}
+.blocks p{color:var(--mute)}
+.sec-t{margin:48px 0 14px;font:700 clamp(24px,3vw,34px)/1 var(--f-disp)}
+.flow li{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:20px}
+.flow li::before{color:var(--cy-hi)}
+.flow b{font:700 18px/1.15 var(--f-disp)}
+.flow span{color:var(--mute)}
+.note{color:var(--mute)}
+.chips li{background:var(--tile2);border:1px solid var(--line);border-radius:999px}
+.more a{background:var(--tile);border:1px solid var(--line);border-radius:18px;font:700 16px/1.15 var(--f-disp)}
+.more a:hover{border-color:var(--cy)}
+.more .ico{color:var(--cy-hi)}
+.cta-box{background:linear-gradient(120deg,var(--cy),#0079b8);color:#00182d;border-radius:24px}
+.cta-box h2{font:700 clamp(24px,3.2vw,38px)/1.05 var(--f-disp)}
+.cta-box p{color:#00324f}
+.cta-box .ph{color:#8f5400;background:#fff1cf;padding:0 .25em;border-radius:3px}
+.cta-box .btn{background:var(--navy);color:#fff}
+@media (max-width:1100px){.s4,.s5,.s7{grid-column:span 6}.s8{grid-column:span 12}.t-video{grid-row:auto;min-height:420px}.t-title,.t-uv{grid-column:span 6}}
+@media (max-width:900px){
+  .nav>.in{border-radius:22px}
+  .nav ul{top:calc(100% - 4px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));background:#fff;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+  .nav ul a{padding:14px 16px}
+}
+@media (max-width:720px){
+  .s4,.s5,.s6,.s7,.s8,.t-title,.t-uv{grid-column:span 12}
+  .t-video{min-height:300px}
+  .nav .brand img{width:130px}
+  .readout{grid-template-columns:1fr}
+  .t-uv{flex-direction:column;align-items:flex-start}
+}
+
+/* bloco de vídeo da página inicial: começa sozinho, em loop, sem controles */
+.t-video{border-color:rgba(64,198,243,.35);box-shadow:0 0 0 1px rgba(64,198,243,.35),0 30px 70px -28px rgba(0,166,224,.55),0 0 80px -30px rgba(0,166,224,.35) inset}
+.t-video .media::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(2,10,20,.55) 0,rgba(2,10,20,0) 26%,rgba(2,10,20,0) 52%,rgba(2,10,20,.85) 100%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(2,10,20,.55) 100%)}
+.t-video .media::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.t-video .tag,.t-video .pause{display:none!important}
+.t-video .live{left:34px;top:34px;z-index:5;display:flex;align-items:center;gap:9px;letter-spacing:.16em;background:rgba(3,14,30,.55);backdrop-filter:blur(8px);border:1px solid rgba(160,205,240,.25);padding:9px 14px;pointer-events:none}
+.t-video .live i{margin-right:0;width:8px;height:8px;background:#ff5a5a;box-shadow:0 0 0 4px rgba(255,90,90,.22),0 0 12px #ff5a5a;animation:vpulse 2s ease-in-out infinite}
+.vchip{position:absolute;z-index:5;right:34px;top:34px;font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#cfe7f5;background:rgba(3,14,30,.55);backdrop-filter:blur(8px);border:1px solid rgba(160,205,240,.25);padding:9px 14px;border-radius:999px;pointer-events:none}
+.vcap{position:absolute;z-index:5;left:34px;right:34px;bottom:34px;padding:16px 18px 20px 24px;border-radius:20px;background:linear-gradient(180deg,rgba(6,28,58,.72),rgba(3,14,30,.82));backdrop-filter:blur(10px);border:1px solid rgba(160,205,240,.22);box-shadow:0 18px 40px -12px rgba(0,0,0,.6);pointer-events:none}
+.vcap h3,.vcap p{pointer-events:auto}
+.vcap h3{margin:0 0 4px;font:700 24px/1.05 var(--f-disp);color:#fff}
+.vcap p{margin:0;font:500 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#bcd6ea}
+.vbr{position:absolute;z-index:4;width:30px;height:30px;border:2px solid var(--cy-hi);opacity:.9;pointer-events:none}
+.vbr.a{left:18px;top:18px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.vbr.b{right:18px;top:18px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.vbr.c{left:18px;bottom:18px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.vbr.d{right:18px;bottom:18px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.vscan{position:absolute;z-index:4;left:0;right:0;top:16%;height:2px;background:linear-gradient(90deg,transparent,rgba(64,198,243,.9),transparent);box-shadow:0 0 18px 4px rgba(64,198,243,.45);pointer-events:none;animation:vscan 5s ease-in-out infinite}
+@keyframes vscan{0%,100%{top:16%}50%{top:70%}}
+@keyframes vpulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.vscan,.t-video .live i{animation:none}}
+@media (max-width:720px){.vcap{left:16px;right:16px;bottom:16px;padding:12px 14px}.vcap h3{font-size:17px}.vcap p{display:none}.t-video .live{left:16px;top:16px}.vchip,.vbr{display:none}}
+.readout b .ph{display:inline;margin:0;text-transform:none;letter-spacing:0;font:500 .86em var(--f-mono);color:var(--ph)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cap" viewBox="0 0 32 32"><path d="M16 6l13 6-13 6-13-6z"></path><path d="M9 15v6c0 2 3.5 4 7 4s7-2 7-4v-6M29 12v8"></path></symbol>
+  <symbol id="i-chat" viewBox="0 0 32 32"><path d="M5 7h22v14H14l-6 5v-5H5z"></path><path d="M10 12h12M10 16h8"></path></symbol>
+  <symbol id="i-gear" viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"></circle><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"></path><circle cx="16" cy="16" r="8.5"></circle></symbol>
+  <symbol id="i-eye" viewBox="0 0 32 32"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"></path><circle cx="16" cy="16" r="4"></circle></symbol>
+  <symbol id="i-cam" viewBox="0 0 32 32"><rect x="3" y="9" width="18" height="14" rx="2"></rect><path d="M21 14l8-4v12l-8-4"></path><circle cx="12" cy="16" r="3"></circle></symbol>
+  <symbol id="i-rot" viewBox="0 0 32 32"><path d="M26 16a10 10 0 1 1-3-7.1"></path><path d="M26 5v5h-5"></path><path d="M14 11h4v2.5c0 1 2 1.6 2 3.5v5h-8v-5c0-1.9 2-2.5 2-3.5z"></path></symbol>
+  <symbol id="i-chip" viewBox="0 0 32 32"><rect x="8" y="8" width="16" height="16" rx="2"></rect><rect x="12" y="12" width="8" height="8"></rect><path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"></path></symbol>
+  <symbol id="i-bottle" viewBox="0 0 32 32"><path d="M13 3h6v2h-1v5c0 1.5 4 3 4 7v10a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V17c0-4 4-5.5 4-7V5h-1z"></path><path d="M10 19h12"></path></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path d="M6 26l1.6-5A10.5 10.5 0 1 1 11.5 25z"></path><path d="M12.5 11.5c0 4.5 3.5 8 8 8l1.5-2-2.5-1.5-1.2 1c-1.6-.6-2.7-1.7-3.3-3.3l1-1.2L14.5 10z"></path></symbol>
+  <symbol id="i-mail" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="2"></rect><path d="M4 9l12 9 12-9"></path></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 29s9-8.5 9-15a9 9 0 0 0-18 0c0 6.5 9 15 9 15z"></path><circle cx="16" cy="14" r="3"></circle></symbol>
+  <symbol id="i-check" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"></circle><path d="M11 16.5l3.5 3.5 6.5-7"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"></path></symbol>
+  <symbol id="i-paus" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></symbol>
+</svg>
+
+<!-- Cena animada usada enquanto o vídeo real não entra (mesma em todo lugar que tem vídeo) -->
+<template id="scene-tpl">
+  <svg class="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05162b"></stop><stop offset="1" stop-color="#020a14"></stop></linearGradient>
+      <linearGradient id="sg-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00a6e0" stop-opacity="0"></stop><stop offset=".5" stop-color="#3cc4f2" stop-opacity=".55"></stop><stop offset="1" stop-color="#00a6e0" stop-opacity="0"></stop></linearGradient>
+      <g id="sg-b"><path d="M-9 -118h18v8h-3v26c0 8 16 14 16 34v48c0 5-4 8-8 8h-28c-4 0-8-3-8-8v-48c0-20 16-26 16-34v-26h-3z" fill="rgba(60,196,242,.08)" stroke="#3cc4f2" stroke-width="2"></path><path d="M-14 -40h28" stroke="#3cc4f2" stroke-opacity=".35" stroke-width="2"></path></g>
+    </defs>
+    <rect width="800" height="450" fill="url(#sg-bg)"></rect>
+    <g stroke="#0e2a48" stroke-width="1">
+      <path d="M0 120H800M0 200H800M100 0V450M300 0V450M500 0V450M700 0V450"></path>
+    </g>
+    <rect x="0" y="352" width="800" height="14" fill="#0b2340"></rect>
+    <g class="belt">
+      <use href="#sg-b" x="40" y="352"></use><use href="#sg-b" x="140" y="352"></use><use href="#sg-b" x="240" y="352"></use><use href="#sg-b" x="340" y="352"></use><use href="#sg-b" x="440" y="352"></use><use href="#sg-b" x="540" y="352"></use><use href="#sg-b" x="640" y="352"></use><use href="#sg-b" x="740" y="352"></use><use href="#sg-b" x="840" y="352"></use><use href="#sg-b" x="940" y="352"></use>
+      <g fill="#14365d"><rect x="0" y="370" width="6" height="6"></rect><rect x="40" y="370" width="6" height="6"></rect><rect x="80" y="370" width="6" height="6"></rect><rect x="120" y="370" width="6" height="6"></rect><rect x="160" y="370" width="6" height="6"></rect><rect x="200" y="370" width="6" height="6"></rect><rect x="240" y="370" width="6" height="6"></rect><rect x="280" y="370" width="6" height="6"></rect><rect x="320" y="370" width="6" height="6"></rect><rect x="360" y="370" width="6" height="6"></rect><rect x="400" y="370" width="6" height="6"></rect><rect x="440" y="370" width="6" height="6"></rect><rect x="480" y="370" width="6" height="6"></rect><rect x="520" y="370" width="6" height="6"></rect><rect x="560" y="370" width="6" height="6"></rect><rect x="600" y="370" width="6" height="6"></rect><rect x="640" y="370" width="6" height="6"></rect><rect x="680" y="370" width="6" height="6"></rect><rect x="720" y="370" width="6" height="6"></rect><rect x="760" y="370" width="6" height="6"></rect><rect x="800" y="370" width="6" height="6"></rect><rect x="840" y="370" width="6" height="6"></rect><rect x="880" y="370" width="6" height="6"></rect><rect x="920" y="370" width="6" height="6"></rect><rect x="960" y="370" width="6" height="6"></rect></g>
+    </g>
+    <g transform="translate(470 0)">
+      <rect x="-70" y="150" width="140" height="70" rx="6" fill="#0a2747" stroke="#1d4f80"></rect>
+      <circle cx="-30" cy="185" r="12" fill="#020a14" stroke="#3cc4f2" stroke-width="2"></circle>
+      <circle cx="30" cy="185" r="12" fill="#020a14" stroke="#3cc4f2" stroke-width="2"></circle>
+      <rect x="-90" y="220" width="180" height="132" fill="url(#sg-beam)" class="beam"></rect>
+      <rect x="-90" y="220" width="180" height="132" fill="none" stroke="#3cc4f2" stroke-opacity=".3" stroke-dasharray="4 6"></rect>
+    </g>
+  </svg>
+</template>
+
+
+
+<div class="site lD" id="site">
+  <header class="nav gut" id="nav"><div class="in">
+    <a class="brand" href="#d" data-to="inicio"><img src="media/logo-lopes-glass-horizontal.png" alt="Lopes Glass, início"></a>
+    <ul>
+      <li><a href="#d" data-to="inicio" aria-current="true">Início</a></li>
+      <li><a href="#d-sobre" data-to="sobre" aria-current="false">Sobre</a></li>
+      <li><a href="#d-servicos" data-to="servicos" aria-current="false">Serviços</a></li>
+      <li><a href="#d-tecnologias" data-to="tecnologias" aria-current="false">Tecnologias</a></li>
+      <li><a href="#d-contato" data-to="contato" aria-current="false">Contato</a></li>
+    </ul>
+    <a class="btn cta" href="#d-contato" data-to="contato"><svg class="ico"><use href="#i-wa"></use></svg>Fale conosco</a>
+    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" id="burger"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </div></header>
+
+  <main class="view home gut" data-layout="d" id="home-d"><div class="in">
+    <div class="status"><span><i></i>Lopes Glass</span><span>Treinamento</span><span>Consultoria</span><span>Otimização</span></div>
+    <div class="bento">
+      <div class="t t-video s8">
+        <div class="media" data-video="">
+  <svg class="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05162b"></stop><stop offset="1" stop-color="#020a14"></stop></linearGradient>
+      <linearGradient id="sg-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00a6e0" stop-opacity="0"></stop><stop offset=".5" stop-color="#3cc4f2" stop-opacity=".55"></stop><stop offset="1" stop-color="#00a6e0" stop-opacity="0"></stop></linearGradient>
+      <g id="sg-b"><path d="M-9 -118h18v8h-3v26c0 8 16 14 16 34v48c0 5-4 8-8 8h-28c-4 0-8-3-8-8v-48c0-20 16-26 16-34v-26h-3z" fill="rgba(60,196,242,.08)" stroke="#3cc4f2" stroke-width="2"></path><path d="M-14 -40h28" stroke="#3cc4f2" stroke-opacity=".35" stroke-width="2"></path></g>
+    </defs>
+    <rect width="800" height="450" fill="url(#sg-bg)"></rect>
+    <g stroke="#0e2a48" stroke-width="1">
+      <path d="M0 120H800M0 200H800M100 0V450M300 0V450M500 0V450M700 0V450"></path>
+    </g>
+    <rect x="0" y="352" width="800" height="14" fill="#0b2340"></rect>
+    <g class="belt">
+      <use href="#sg-b" x="40" y="352"></use><use href="#sg-b" x="140" y="352"></use><use href="#sg-b" x="240" y="352"></use><use href="#sg-b" x="340" y="352"></use><use href="#sg-b" x="440" y="352"></use><use href="#sg-b" x="540" y="352"></use><use href="#sg-b" x="640" y="352"></use><use href="#sg-b" x="740" y="352"></use><use href="#sg-b" x="840" y="352"></use><use href="#sg-b" x="940" y="352"></use>
+      <g fill="#14365d"><rect x="0" y="370" width="6" height="6"></rect><rect x="40" y="370" width="6" height="6"></rect><rect x="80" y="370" width="6" height="6"></rect><rect x="120" y="370" width="6" height="6"></rect><rect x="160" y="370" width="6" height="6"></rect><rect x="200" y="370" width="6" height="6"></rect><rect x="240" y="370" width="6" height="6"></rect><rect x="280" y="370" width="6" height="6"></rect><rect x="320" y="370" width="6" height="6"></rect><rect x="360" y="370" width="6" height="6"></rect><rect x="400" y="370" width="6" height="6"></rect><rect x="440" y="370" width="6" height="6"></rect><rect x="480" y="370" width="6" height="6"></rect><rect x="520" y="370" width="6" height="6"></rect><rect x="560" y="370" width="6" height="6"></rect><rect x="600" y="370" width="6" height="6"></rect><rect x="640" y="370" width="6" height="6"></rect><rect x="680" y="370" width="6" height="6"></rect><rect x="720" y="370" width="6" height="6"></rect><rect x="760" y="370" width="6" height="6"></rect><rect x="800" y="370" width="6" height="6"></rect><rect x="840" y="370" width="6" height="6"></rect><rect x="880" y="370" width="6" height="6"></rect><rect x="920" y="370" width="6" height="6"></rect><rect x="960" y="370" width="6" height="6"></rect></g>
+    </g>
+    <g transform="translate(470 0)">
+      <rect x="-70" y="150" width="140" height="70" rx="6" fill="#0a2747" stroke="#1d4f80"></rect>
+      <circle cx="-30" cy="185" r="12" fill="#020a14" stroke="#3cc4f2" stroke-width="2"></circle>
+      <circle cx="30" cy="185" r="12" fill="#020a14" stroke="#3cc4f2" stroke-width="2"></circle>
+      <rect x="-90" y="220" width="180" height="132" fill="url(#sg-beam)" class="beam"></rect>
+      <rect x="-90" y="220" width="180" height="132" fill="none" stroke="#3cc4f2" stroke-opacity=".3" stroke-dasharray="4 6"></rect>
+    </g>
+  </svg>
+
+          <video src="media/video-inicial.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto"></video>
+          <span class="tag" style="transform: translate(8px, -6px);">Espaço do vídeo · media/video-inicial.mp4</span>
+          <button class="pause" type="button" aria-label="Pausar vídeo"><svg><use href="#i-paus"></use></svg></button>
+        </div>
+        <i class="vscan" aria-hidden="true"></i><i class="vbr a" aria-hidden="true"></i><i class="vbr b" aria-hidden="true"></i><i class="vbr c" aria-hidden="true"></i><i class="vbr d" aria-hidden="true"></i>
+        <span class="live"><i></i>Linha de inspeção</span><span class="vchip">Inspeção visual</span>
+        <div class="vcap"><h3>Cada garrafa é inspecionada em movimento</h3><p>Treinamento · Consultoria · Otimização</p></div>
+      </div>
+      <div class="t t-title s4">
+        <div class="lb">Treinamento e consultoria para a indústria vidreira</div>
+        <h1>Conhecimento técnico para uma <em>inspeção mais eficiente.</em></h1>
+        <p>A Lopes Glass apoia vidreiras na otimização dos processos de inspeção, com capacitação de equipes e consultoria aplicada à linha.</p>
+        <div class="row"><a class="btn nv" href="#d-contato" data-to="contato"><svg class="ico"><use href="#i-wa"></use></svg>Conversar sobre minha operação</a></div>
+      </div>
+      <a class="t t-uv s4" href="#d-universidade" data-sub="universidade" data-anchor="servicos">
+        <span class="lg"><img src="media/logo-universidade-vidreira.svg" alt=""></span>
+        <div><span class="lb">Iniciativa Lopes Glass</span><h3>Universidade Vidreira</h3><p>Capacitação técnica e operacional em inspeção.</p><span class="go">Conhecer os treinamentos →</span></div>
+      </a>
+
+      <a class="t s4" href="#d-consultoria" data-sub="consultoria"><span class="lb">Serviço<svg class="ico"><use href="#i-eye"></use></svg></span><h3>Consultoria em inspeção</h3><p>Análise técnica do processo para identificar oportunidades, orientar decisões e apoiar melhorias na rotina de inspeção.</p><span class="go">Ver consultoria →</span></a>
+      <a class="t s4" href="#d-otimizacao" data-sub="otimizacao"><span class="lb">Serviço<svg class="ico"><use href="#i-gear"></use></svg></span><h3>Otimização de máquinas</h3><p>Acompanhamento técnico para ajustar equipamentos, reduzir variações e ampliar a estabilidade da inspeção na linha.</p><span class="go">Ver otimização →</span></a>
+      <a class="t s4" href="#d-universidade" data-sub="universidade"><span class="lb">Treinamento<svg class="ico"><use href="#i-cap"></use></svg></span><h3>Treinamento técnico</h3><p>Capacitação prática para equipes de inspeção, conectando conhecimento técnico, operação e qualidade na indústria vidreira.</p><span class="go">Ver treinamentos →</span></a>
+
+      <div class="t s5" data-anchor="sobre">
+        <span class="lb">Sobre</span>
+        <h3>A empresa é focada em inspeção.</h3>
+        <p>Treinamento e consultoria para otimizar os processos de inspeção em vidreiras. <br><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 12.9px;">Há 10 anos, Daniel atua na indústria do vidro. Sua experiência com manutenção e inspeção de embalagens de vidro lhe mostrou como uma falha recorrente pode afetar toda a linha e como um ajuste bem documentado facilita o trabalho de quem opera a máquina no turno seguinte.</span></font><div><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 12.9px;"><br></span></font></div><div><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 12.9px;">Essa experiência é a base da Lopes Glass. Daniel apoia equipes de manutenção, produção e qualidade na investigação de paradas, na revisão de ajustes e na análise de rejeições. Seu trabalho começa ouvindo quem opera o equipamento, observando o comportamento da máquina e consultando o histórico de falhas para orientar os próximos passos.</span></font></div><div><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 12.9px;"><br></span></font></div><div><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 12.9px;">O objetivo é ajudar cada equipe a entender o que está acontecendo na linha e incorporar esse aprendizado à rotina, da troca de formato à manutenção preventiva.</span></font></div></p>
+        <div class="readout">
+          <div><span>Fundador</span><b>Daniel Lopes</b></div>
+          <div><span>Setor</span><b>Indústria vidreira</b></div>
+          <div><span>Foco</span><b>Processos de inspeção de embalagens de vidro&nbsp;</b></div>
+          <div><span>Atendimento</span><b>Atendimento em todo o Brasil e no mundo</b></div>
+        </div>
+      </div>
+      <div class="t s7" data-anchor="tecnologias">
+        <span class="lb">Tecnologias<svg class="ico"><use href="#i-chip"></use></svg></span>
+        <h3>Especialista nas maiores marcas do mercado&nbsp;</h3>
+        <div class="eq">
+          <a href="#d-emhart" data-sub="emhart"><i></i><div><b>Emhart Glass</b><small>Bucher Emhart Glass · inspeção visual do corpo do recipiente</small></div><span class="ar">Abrir →</span></a>
+          <a href="#d-tiama" data-sub="tiama"><i></i><div><b>Tiama</b><small>Inspeção automatizada de embalagens de vidro</small></div><span class="ar">Abrir →</span></a>
+          <a href="#d-roift-evo" data-sub="roift-evo"><i></i><div><b>Roift e EVO</b><small>Inspeção automatizada de embalagens de vidro</small></div><span class="ar">Abrir →</span></a>
+        </div>
+
+      </div>
+
+      <section class="seq s12" id="seq" aria-label="Pontos de inspeção da embalagem">
+        <div class="palco">
+          <div class="seq-head"><span class="lb">Ponta fria · inspeção em linha</span><h2>Cada ponto da embalagem é verificado.</h2></div>
+          <div class="faixa" id="faixa" aria-hidden="true">Inspeção · Boca · Gargalo · Corpo · Fundo · Inspeção · Boca · Gargalo · Corpo · Fundo ·</div>
+          <canvas id="seq-canvas" aria-hidden="true"></canvas>
+          <div class="rotulo r1" data-de="0.12"><b>01</b> Boca e acabamento</div>
+          <div class="rotulo r2" data-de="0.35"><b>02</b> Gargalo e ombro</div>
+          <div class="rotulo r3" data-de="0.58"><b>03</b> Corpo e espessura</div>
+          <div class="rotulo r4" data-de="0.82"><b>04</b> Fundo e dimensões</div>
+          <div class="seq-bar" aria-hidden="true"><i id="seq-prog"></i></div>
+        </div>
+      </section>
+<div class="t t-contato s12" data-anchor="contato">
+        <div><span class="lb">Contato</span><h2>Vamos falar da sua inspeção?</h2></div>
+        <div class="ch">
+          <a href="#d-contato" data-wa=""><svg class="ico"><use href="#i-wa"></use></svg><div><small>WhatsApp</small><b class="" data-wa-text="">+55 21 96428-9493</b></div></a>
+          <a href="#d-contato" data-mail=""><svg class="ico"><use href="#i-mail"></use></svg><div><small>E-mail</small><b class="" data-mail-text="">Daniel111297@hotmail.com</b></div></a>
+          <div><svg class="ico"><use href="#i-pin"></use></svg><div><small>Atendimento</small><b class="">No Brasil e no mundo</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div></main>
+
+  <!-- ===== Páginas internas (as mesmas nos dois layouts) ===== -->
+  <main class="view sub gut" data-page="universidade" hidden=""><div class="in">
+    <p class="crumb"><a href="#d" data-home="">Início</a> / <a href="#d-servicos" data-home="servicos">Serviços</a> / Universidade Vidreira</p>
+    <div class="sub-head">
+      <div>
+        <div class="k ey">Treinamento técnico-operacional</div>
+        <h1>Universidade Vidreira</h1>
+        <p class="lead">A Universidade Vidreira é uma iniciativa de capacitação técnico-operacional voltada à realidade da inspeção na indústria vidreira. Os treinamentos conectam conhecimento, prática de linha e qualidade para apoiar decisões mais seguras no dia a dia.</p>
+        <div class="row"><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Quero saber dos treinamentos</a></div>
+      </div>
+      <div class="uvwrap"><img class="uv-logo" src="media/logo-universidade-vidreira.svg" alt="Logo da Universidade Vidreira"></div>
+    </div>
+    <div class="blocks">
+      <article><svg class="ico"><use href="#i-cap"></use></svg><h3>Conteúdos</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Programas desenvolvidos conforme o tema e a necessidade da operação, abordando fundamentos de inspeção, identificação de defeitos, leitura do processo, boas práticas e qualidade da embalagem.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-check"></use></svg><h3>Para quem</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Operadores, inspetores, técnicos, lideranças de produção, manutenção e profissionais de qualidade que atuam na rotina de inspeção e fabricação de embalagens de vidro.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-chat"></use></svg><h3>Modalidades</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Treinamentos presenciais na operação, on-line ou híbridos, definidos conforme o público, a disponibilidade da equipe e os objetivos de cada empresa.</span></font></p></article>
+    </div>
+    <h2 class="sec-t">Treinamentos</h2>
+    <div class="blocks" style="margin-top:0">
+      <article><h3><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 18.06px;">Inspeção visual de embalagens</span></font></h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Capacitação voltada à leitura de imagens, identificação de defeitos e interpretação dos resultados da inspeção visual de garrafas.</span></font></p></article>
+      <article><h3><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 18.06px;">Operação e ajustes de máquinas de inspeção</span></font></h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Treinamento para apoiar a rotina operacional, trocas de produto, ajustes básicos, interpretação de alarmes e estabilidade do processo de inspeção.</span></font></p></article>
+      <article><h3><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 18.06px;">Inspeção rotativa e controle de qualidade</span></font></h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Visão aplicada sobre inspeção em carrossel, controles dimensionais, detecção de defeitos e uso dos dados para melhorar decisões na linha.</span></font></p></article>
+    </div>
+
+    <div data-more=""><div class="cta-box"><div><h2>Vamos falar da sua inspeção?</h2><p>WhatsApp <span data-wa-text="">+55 21 96428-9493</span> · E-mail <span data-mail-text="">Daniel111297@hotmail.com</span></p></div><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar com a Lopes Glass</a></div><h2 class="sec-t">Veja também</h2><div class="more"><a href="#d-consultoria" data-sub="consultoria"><svg class="ico"><use href="#i-eye"></use></svg>Consultoria em inspeção<span class="go">→</span></a><a href="#d-otimizacao" data-sub="otimizacao"><svg class="ico"><use href="#i-gear"></use></svg>Otimização de máquinas<span class="go">→</span></a><a href="#d-emhart" data-sub="emhart"><svg class="ico"><use href="#i-cam"></use></svg>Equipamentos Emhart<span class="go">→</span></a><a href="#d-tiama" data-sub="tiama"><svg class="ico"><use href="#i-rot"></use></svg>Máquinas Tiama<span class="go">→</span></a><a href="#d-roift-evo" data-sub="roift-evo"><svg class="ico"><use href="#i-chip"></use></svg>Roift e EVO<span class="go">→</span></a></div></div>
+  </div></main>
+
+  <main class="view sub gut" data-page="consultoria" hidden=""><div class="in">
+    <p class="crumb"><a href="#d" data-home="">Início</a> / <a href="#d-servicos" data-home="servicos">Serviços</a> / Consultoria em inspeção</p>
+    <div class="sub-head">
+      <div>
+        <div class="k ey">Serviço</div>
+        <h1>Consultoria em inspeção</h1>
+        <p class="lead">Consultoria para otimização dos processos de inspeção em vidreiras. O primeiro passo é uma conversa sobre a sua operação e o que ela precisa.</p>
+        <div class="row"><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Conversar sobre minha operação</a></div>
+      </div>
+      <div class="photo"><span>Foto real de atendimento na linha</span></div>
+    </div>
+    <h2 class="sec-t">Assuntos para a conversa</h2>
+    <ul class="chips">
+      <li>Processos de inspeção da linha</li><li>Equipamentos instalados</li><li>Capacitação da equipe</li><li>Ajustes e rotina de operação</li>
+    </ul>
+    <h2 class="sec-t">Como funciona</h2>
+    <ol class="flow">
+      <li><b>Contato</b><span>A empresa conta como é a operação e o que precisa.</span></li>
+      <li><b>Entendimento</b><span>Análise técnica do processo e dos equipamentos instalados na linha.</span></li>
+      <li><b>Proposta</b><span>Plano de trabalho com escopo, formato e etapas combinados com a empresa.</span></li>
+      <li><b>Acompanhamento</b><span>Acompanhamento técnico presencial, on-line ou híbrido, com orientação à equipe.</span></li>
+    </ol>
+
+    <div data-more=""><div class="cta-box"><div><h2>Vamos falar da sua inspeção?</h2><p>WhatsApp <span data-wa-text="">+55 21 96428-9493</span> · E-mail <span data-mail-text="">Daniel111297@hotmail.com</span></p></div><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar com a Lopes Glass</a></div><h2 class="sec-t">Veja também</h2><div class="more"><a href="#d-universidade" data-sub="universidade"><svg class="ico"><use href="#i-cap"></use></svg>Universidade Vidreira<span class="go">→</span></a><a href="#d-otimizacao" data-sub="otimizacao"><svg class="ico"><use href="#i-gear"></use></svg>Otimização de máquinas<span class="go">→</span></a><a href="#d-emhart" data-sub="emhart"><svg class="ico"><use href="#i-cam"></use></svg>Equipamentos Emhart<span class="go">→</span></a><a href="#d-tiama" data-sub="tiama"><svg class="ico"><use href="#i-rot"></use></svg>Máquinas Tiama<span class="go">→</span></a><a href="#d-roift-evo" data-sub="roift-evo"><svg class="ico"><use href="#i-chip"></use></svg>Roift e EVO<span class="go">→</span></a></div></div>
+  </div></main>
+
+  <main class="view sub gut" data-page="otimizacao" hidden=""><div class="in">
+    <p class="crumb"><a href="#d" data-home="">Início</a> / <a href="#d-servicos" data-home="servicos">Serviços</a> / Otimização de máquinas</p>
+    <div class="sub-head">
+      <div>
+        <div class="k ey">Serviço</div>
+        <h1>Otimização de máquinas e processos</h1>
+        <p class="lead">Acompanhamento técnico para estabilizar a rotina de inspeção, identificar oportunidades de melhoria e apoiar ajustes que tornem o equipamento mais consistente para a operação.</p>
+        <div class="row"><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar sobre meus equipamentos</a></div>
+      </div>
+      <div class="photo"><span>Foto real de máquina de inspeção</span></div>
+    </div>
+    <div class="blocks">
+      <article><svg class="ico"><use href="#i-eye"></use></svg><h3>Acompanhamento</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Acompanhamento da operação em campo, com observação da rotina, leitura de ocorrências, resultados de inspeção e necessidades da linha. A frequência e a duração são definidas conforme o cenário de cada cliente.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-gear"></use></svg><h3>Ajustes</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Orientação para regulagens operacionais e parâmetros relacionados à inspeção, considerando produto, processo, recorrência de defeitos e configuração instalada.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-check"></use></svg><h3>Otimização</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Análise conjunta de oportunidades para reduzir instabilidades, melhorar a utilização dos recursos de inspeção e apoiar decisões técnicas com base nos resultados da operação.</span></font></p></article>
+    </div>
+
+    <div data-more=""><div class="cta-box"><div><h2>Vamos falar da sua inspeção?</h2><p>WhatsApp <span data-wa-text="">+55 21 96428-9493</span> · E-mail <span data-mail-text="">Daniel111297@hotmail.com</span></p></div><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar com a Lopes Glass</a></div><h2 class="sec-t">Veja também</h2><div class="more"><a href="#d-universidade" data-sub="universidade"><svg class="ico"><use href="#i-cap"></use></svg>Universidade Vidreira<span class="go">→</span></a><a href="#d-consultoria" data-sub="consultoria"><svg class="ico"><use href="#i-eye"></use></svg>Consultoria em inspeção<span class="go">→</span></a><a href="#d-emhart" data-sub="emhart"><svg class="ico"><use href="#i-cam"></use></svg>Equipamentos Emhart<span class="go">→</span></a><a href="#d-tiama" data-sub="tiama"><svg class="ico"><use href="#i-rot"></use></svg>Máquinas Tiama<span class="go">→</span></a><a href="#d-roift-evo" data-sub="roift-evo"><svg class="ico"><use href="#i-chip"></use></svg>Roift e EVO<span class="go">→</span></a></div></div>
+  </div></main>
+
+  <main class="view sub gut" data-page="emhart" hidden=""><div class="in">
+    <p class="crumb"><a href="#d" data-home="">Início</a> / <a href="#d-tecnologias" data-home="tecnologias">Tecnologias</a> / Equipamentos Emhart</p>
+    <div class="sub-head">
+      <div>
+        <div class="k ey">Bucher Emhart Glass</div>
+        <h1>Equipamentos Bucher Emhart Glass</h1>
+        <p class="lead"><br><div>As máquinas de inspeção da Emhart fazem parte do controle de qualidade na ponta fria das linhas de produção de garrafas, potes e frascos de vidro. Após o recozimento e o resfriamento, as embalagens são inspecionadas em linha. Conforme a configuração do equipamento, câmeras, sensores e dispositivos de medição verificam a integridade e as dimensões das peças. As embalagens fora dos critérios definidos podem ser rejeitadas automaticamente antes da expedição.</div><div><br></div></p>
+        <div class="row"><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar sobre máquinas Emhart</a></div>
+      </div>
+      <div class="photo"><span>Foto real do equipamento em operação</span></div>
+    </div>
+    <div class="blocks">
+      <article><svg class="ico"><use href="#i-cam"></use></svg><h3>O que inspeciona</h3><p>Inspeção visual do recipiente. Conforme a configuração, as máquinas verificam o corpo, a boca e o fundo da embalagem para identificar defeitos e desvios dimensionais.</p></article>
+      <article><svg class="ico"><use href="#i-gear"></use></svg><h3>Como a Lopes Glass atua</h3><p style="color: rgb(240, 242, 244);"><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Apoia o diagnóstico de falhas, a revisão dos ajustes de inspeção e a investigação de rejeições indevidas.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-cap"></use></svg><h3>Treinamento</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Orientação aos operadores sobre ajustes de inspeção, trocas de formato e análise de rejeições.</span></font></p></article>
+    </div>
+
+    <div data-more=""><div class="cta-box"><div><h2>Vamos falar da sua inspeção?</h2><p>WhatsApp <span data-wa-text="">+55 21 96428-9493</span> · E-mail <span data-mail-text="">Daniel111297@hotmail.com</span></p></div><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar com a Lopes Glass</a></div><h2 class="sec-t">Veja também</h2><div class="more"><a href="#d-universidade" data-sub="universidade"><svg class="ico"><use href="#i-cap"></use></svg>Universidade Vidreira<span class="go">→</span></a><a href="#d-consultoria" data-sub="consultoria"><svg class="ico"><use href="#i-eye"></use></svg>Consultoria em inspeção<span class="go">→</span></a><a href="#d-otimizacao" data-sub="otimizacao"><svg class="ico"><use href="#i-gear"></use></svg>Otimização de máquinas<span class="go">→</span></a><a href="#d-tiama" data-sub="tiama"><svg class="ico"><use href="#i-rot"></use></svg>Máquinas Tiama<span class="go">→</span></a><a href="#d-roift-evo" data-sub="roift-evo"><svg class="ico"><use href="#i-chip"></use></svg>Roift e EVO<span class="go">→</span></a></div></div>
+  </div></main>
+
+  <main class="view sub gut" data-page="tiama" hidden=""><div class="in">
+    <p class="crumb"><a href="#d" data-home="">Início</a> / <a href="#d-tecnologias" data-home="tecnologias">Tecnologias</a> / Máquinas Tiama</p>
+    <div class="sub-head">
+      <div>
+        <div class="k ey">Tiama</div>
+        <h1>Máquinas Tiama</h1>
+        <p class="lead"><br><div>As máquinas de inspeção da Tiama atuam no controle de qualidade de garrafas, potes e frascos de vidro na ponta fria da linha. Após o resfriamento, as embalagens passam por sistemas de visão e medição que verificam se elas atendem aos critérios de qualidade definidos para cada produto. Dependendo da configuração, o sistema também pode associar os defeitos ao número do molde, ajudando a equipe a investigar a origem de ocorrências repetidas.</div><div><br></div></p>
+        <div class="row"><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar sobre máquinas Tiama</a></div>
+      </div>
+      <div class="photo"><span>Foto real do equipamento em operação</span></div>
+    </div>
+    <div class="blocks">
+      <article><svg class="ico"><use href="#i-rot"></use></svg><h3>O que inspeciona</h3><p>Conforme a configuração, verifica o corpo, o gargalo, a boca e o fundo da embalagem. Pode identificar trincas, desvios dimensionais e variações na espessura do vidro.</p></article>
+      <article><svg class="ico"><use href="#i-gear"></use></svg><h3>Como a Lopes Glass atua</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Apoia o diagnóstico de falhas, a revisão dos ajustes de câmeras e sensores e a investigação de rejeições indevidas.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-check"></use></svg><h3>Configurações</h3><p>Configurações com orientação prática para operadores sobre trocas de formato, verificação dos ajustes de inspeção e interpretação dos alarmes e das rejeições.</p></article>
+    </div>
+    <p class="note">Tiama é marca de seu respectivo fabricante, citada apenas para indicar os equipamentos com que a Lopes Glass trabalha.</p>
+    <div data-more=""><div class="cta-box"><div><h2>Vamos falar da sua inspeção?</h2><p>WhatsApp <span data-wa-text="">+55 21 96428-9493</span> · E-mail <span data-mail-text="">Daniel111297@hotmail.com</span></p></div><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar com a Lopes Glass</a></div><h2 class="sec-t">Veja também</h2><div class="more"><a href="#d-universidade" data-sub="universidade"><svg class="ico"><use href="#i-cap"></use></svg>Universidade Vidreira<span class="go">→</span></a><a href="#d-consultoria" data-sub="consultoria"><svg class="ico"><use href="#i-eye"></use></svg>Consultoria em inspeção<span class="go">→</span></a><a href="#d-otimizacao" data-sub="otimizacao"><svg class="ico"><use href="#i-gear"></use></svg>Otimização de máquinas<span class="go">→</span></a><a href="#d-emhart" data-sub="emhart"><svg class="ico"><use href="#i-cam"></use></svg>Equipamentos Emhart<span class="go">→</span></a><a href="#d-roift-evo" data-sub="roift-evo"><svg class="ico"><use href="#i-chip"></use></svg>Roift e EVO<span class="go">→</span></a></div></div>
+  </div></main>
+
+  <main class="view sub gut" data-page="roift-evo" hidden=""><div class="in">
+    <p class="crumb"><a href="#d" data-home="">Início</a> / <a href="#d-tecnologias" data-home="tecnologias">Tecnologias</a> / Roift e EVO</p>
+    <div class="sub-head">
+      <div>
+        <div class="k ey">Roift e EVO</div>
+        <h1>Equipamentos Roift e EVO</h1>
+        <p class="lead">Atuação técnica voltada a equipamentos de inspeção e controle de qualidade, com suporte à operação, acompanhamento de rotina e melhoria contínua dos processos da linha.</p>
+        <div class="row"><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar sobre Roift e EVO</a></div>
+      </div>
+      <div class="photo"><span>Foto real do equipamento em operação</span></div>
+    </div>
+    <h2 class="sec-t">Modelos atendidos</h2>
+    <ul class="chips"><li>MX4</li><li>MCAL4 AI</li><li>MULTI4 AI</li></ul>
+    <div class="blocks">
+      <article><svg class="ico"><use href="#i-chip"></use></svg><h3>Recursos</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Inspeção por câmeras e medições aplicadas ao corpo, ombro, fundo, boca e gargalo das embalagens. Os recursos utilizados variam conforme a configuração instalada em cada linha.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-gear"></use></svg><h3>Como a Lopes Glass atua</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">A Lopes Glass apoia a rotina técnica dos equipamentos: acompanhamento de operação, leitura de resultados de inspeção, análise de ocorrências e orientação para ajustes de processo.</span></font></p></article>
+      <article><svg class="ico"><use href="#i-cap"></use></svg><h3>Treinamento</h3><p><font color="#ffffff" face="IBM Plex Mono, ui-monospace, monospace"><span style="font-size: 13.76px;">Treinamento técnico-operacional voltado à operação, interpretação de alarmes e resultados, identificação de defeitos e boas práticas para a rotina de inspeção.</span></font></p></article>
+    </div>
+    <p class="note">Roift e EVO são marcas de seus respectivos fabricantes, citadas apenas para indicar os equipamentos com que a Lopes Glass trabalha.</p>
+    <div data-more=""><div class="cta-box"><div><h2>Vamos falar da sua inspeção?</h2><p>WhatsApp <span data-wa-text="">+55 21 96428-9493</span> · E-mail <span data-mail-text="">Daniel111297@hotmail.com</span></p></div><a class="btn" href="#d-contato" data-home="contato"><svg class="ico"><use href="#i-wa"></use></svg>Falar com a Lopes Glass</a></div><h2 class="sec-t">Veja também</h2><div class="more"><a href="#d-universidade" data-sub="universidade"><svg class="ico"><use href="#i-cap"></use></svg>Universidade Vidreira<span class="go">→</span></a><a href="#d-consultoria" data-sub="consultoria"><svg class="ico"><use href="#i-eye"></use></svg>Consultoria em inspeção<span class="go">→</span></a><a href="#d-otimizacao" data-sub="otimizacao"><svg class="ico"><use href="#i-gear"></use></svg>Otimização de máquinas<span class="go">→</span></a><a href="#d-emhart" data-sub="emhart"><svg class="ico"><use href="#i-cam"></use></svg>Equipamentos Emhart<span class="go">→</span></a><a href="#d-tiama" data-sub="tiama"><svg class="ico"><use href="#i-rot"></use></svg>Máquinas Tiama<span class="go">→</span></a></div></div>
+  </div></main>
+
+  <footer class="foot gut"><div class="in">
+    <span class="wm"><img src="media/logo-lopes-glass-horizontal.png" alt="Lopes Glass"></span>
+    <span>Treinamento e consultoria para a indústria vidreira</span>
+
+  </div></footer>
+  <a class="fab" href="#d-contato" data-to="contato" aria-label="Falar pelo WhatsApp"><svg class="ico"><use href="#i-wa"></use></svg></a>
+</div>
+
+<script>
+/* Contatos: preencha aqui e todos os botões passam a funcionar. Ex.: whatsapp:'5511999999999' */
+var CONTATO={whatsapp:'5521964289493',email:'Daniel111297@hotmail.com'};
+
+(function(){
+  var DESC={
+    a:'Escuro e imersivo: o vídeo ocupa a tela inteira, a logo aparece como no fundo preto aprovado e o ciano marca as ações.',
+    b:'Claro e técnico: muito branco, o vídeo em destaque dentro de um painel e os equipamentos organizados em tabela, como um laudo.'
+  };
+  var SUBS=['universidade','consultoria','otimizacao','emhart','tiama','roift-evo'];
+  var ANCH=['inicio','sobre','servicos','tecnologias','contato'];
+  var LABEL={universidade:['i-cap','Universidade Vidreira'],consultoria:['i-eye','Consultoria em inspeção'],otimizacao:['i-gear','Otimização de máquinas'],emhart:['i-cam','Equipamentos Emhart'],tiama:['i-rot','Máquinas Tiama'],'roift-evo':['i-chip','Roift e EVO']};
+  var site=document.getElementById('site'), nav=document.getElementById('nav'), L='d';
+
+  /* vídeo: se o arquivo não existir, entra a cena animada */
+  var tpl=document.getElementById('scene-tpl');
+  document.querySelectorAll('[data-video]').forEach(function(box){
+    if(!box.querySelector('.scene'))box.insertBefore(tpl.content.cloneNode(true),box.firstChild);
+    var v=box.querySelector('video'), b=box.querySelector('.pause');
+    function fail(){box.classList.add('no-video')}
+    v.addEventListener('error',fail);
+    var s=v.querySelector('source'); if(s) s.addEventListener('error',fail);
+    if(v.error) fail();
+    setTimeout(function(){if(v.readyState===0&&v.networkState===3)fail()},1500);
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');try{v.pause()}catch(e){}box.classList.add('paused')}
+    function sync(){var p=box.classList.contains('paused');b.setAttribute('aria-label',p?'Reproduzir vídeo':'Pausar vídeo');b.querySelector('use').setAttribute('href',p?'#i-play':'#i-paus')}
+    b.addEventListener('click',function(){
+      var p=!box.classList.contains('paused');box.classList.toggle('paused',p);
+      try{p?v.pause():v.play()}catch(e){} sync();
+    });
+    sync();
+  });
+
+  /* contatos */
+  function fillContacts(){
+    var wa=(CONTATO.whatsapp||'').replace(/\D/g,''), em=CONTATO.email||'';
+    document.querySelectorAll('[data-wa]').forEach(function(a){if(wa){a.href='https://wa.me/'+wa;a.target='_blank';a.rel='noopener'}});
+    document.querySelectorAll('[data-wa-text]').forEach(function(s){});
+    document.querySelectorAll('[data-mail]').forEach(function(a){if(em)a.href='mailto:'+em});
+    document.querySelectorAll('[data-mail-text]').forEach(function(s){});
+  }
+  fillContacts();
+
+  /* "veja também" no fim de cada página interna */
+  document.querySelectorAll('[data-page]').forEach(function(p){
+    var me=p.dataset.page, box=p.querySelector('[data-more]'); if(!box||box.children.length)return;
+    var h='<div class="cta-box"><div><h2>Vamos falar da sua inspeção?</h2><p>WhatsApp <span data-wa-text>+55 21 96428-9493</span> · E-mail <span data-mail-text>Daniel111297@hotmail.com</span></p></div><a class="btn" href="#" data-home="contato"><svg class="ico"><use href="#i-wa"/></svg>Falar com a Lopes Glass</a></div>';
+    h+='<h2 class="sec-t">Veja também</h2><div class="more">';
+    SUBS.forEach(function(s){if(s!==me)h+='<a href="#" data-sub="'+s+'"><svg class="ico"><use href="#'+LABEL[s][0]+'"/></svg>'+LABEL[s][1]+'<span class="go">→</span></a>'});
+    box.innerHTML=h+'</div>';
+  });
+  fillContacts();
+
+  function parse(){
+    var h=(location.hash||'').slice(1), m=h.match(/^(d)(?:-(.+))?$/);
+    if(!m) return {l:L,p:'inicio'};
+    return {l:m[1],p:m[2]||'inicio'};
+  }
+  function render(scroll){
+    var r=parse(); L=r.l;
+    var isSub=SUBS.indexOf(r.p)>-1, anchor=isSub?null:(ANCH.indexOf(r.p)>-1?r.p:'inicio');
+    site.className='site l'+L.toUpperCase();document.documentElement.style.setProperty('--pk',0+'px');
+    document.querySelectorAll('.home').forEach(function(e){e.hidden=isSub||e.dataset.layout!==L});
+    document.querySelectorAll('[data-page]').forEach(function(e){e.hidden=e.dataset.page!==r.p});
+    /* links que dependem do layout */
+    document.querySelectorAll('[data-to]').forEach(function(a){var t=a.dataset.to;a.setAttribute('href','#'+L+(t==='inicio'?'':'-'+t))});
+    document.querySelectorAll('[data-home]').forEach(function(a){var t=a.dataset.home;a.setAttribute('href','#'+L+(t?'-'+t:''))});
+    document.querySelectorAll('[data-sub]').forEach(function(a){a.setAttribute('href','#'+L+'-'+a.dataset.sub)});
+    document.querySelectorAll('.home[data-layout="a"] a[href^="#a-"]:not([data-to]), .home[data-layout="b"] a[href^="#b-"]:not([data-to])').forEach(function(){});
+    document.querySelectorAll('.picker nav a').forEach(function(a){
+      a.setAttribute('aria-current',a.dataset.l===L?'true':'false');
+      a.setAttribute('href','#'+a.dataset.l+(r.p==='inicio'?'':'-'+r.p));
+    });
+    document.querySelectorAll('.nav ul a').forEach(function(a){
+      var t=a.dataset.to, cur=isSub?((['emhart','tiama','roift-evo'].indexOf(r.p)>-1)?'tecnologias':'servicos'):anchor;
+      a.setAttribute('aria-current',t===cur?'true':'false');
+    });
+    nav.classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false');
+    /* vídeo só toca na página inicial ativa */
+    document.querySelectorAll('[data-video]').forEach(function(box){
+      var v=box.querySelector('video'), on=!box.closest('.home').hidden&&!box.classList.contains('paused');
+      try{on?v.play().catch(function(){}):v.pause()}catch(e){}
+    });
+    if(!scroll) return;
+    var siteTop=site.getBoundingClientRect().top+window.scrollY-0;
+    if(anchor&&anchor!=='inicio'){
+      var home=document.getElementById('home-'+L), t=home.querySelector('[data-anchor="'+anchor+'"]');
+      if(t){window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-0,behavior:'smooth'});return}
+    }
+    if(window.scrollY>siteTop) window.scrollTo({top:siteTop});
+  }
+  document.querySelectorAll('.home[data-layout] .card[href^="#a-"], .home[data-layout] .rowlink, .home[data-layout] td a, .home .uvband a').forEach(function(a){
+    var m=a.getAttribute('href').match(/^#[ab]-(.+)$/); if(m&&SUBS.indexOf(m[1])>-1) a.dataset.sub=m[1];
+  });
+  document.getElementById('burger').addEventListener('click',function(){
+    var o=!nav.classList.contains('open');nav.classList.toggle('open',o);this.setAttribute('aria-expanded',o?'true':'false');
+  });
+  window.addEventListener('hashchange',function(){render(true)});
+  render(false);
+})();
+</script>
+
+
+<input type="file" accept="image/*,video/*" hidden=""><input type="file" hidden="">
+
+<script>
+/* =========================================================
+   ANIMAÇÃO DA GARRAFA NO SCROLL: só mexa no CONFIG.
+   Para trocar o vídeo: apague a pasta frames/, coloque os
+   quadros do ezgif (ezgif-frame-001.jpg...) e ajuste "total".
+   ========================================================= */
+(function(){
+var CONFIG={
+  pasta:'frames/',
+  prefixo:'ezgif-frame-',
+  extensao:'jpg',
+  digitos:3,
+  total:60,
+  inverter:false
+};
+var secao=document.getElementById('seq'); if(!secao) return;
+var canvas=document.getElementById('seq-canvas'), ctx=canvas.getContext('2d');
+var faixa=document.getElementById('faixa'), prog=document.getElementById('seq-prog');
+var rotulos=secao.querySelectorAll('.rotulo');
+var pulo=(innerWidth<700&&CONFIG.total>80)?2:1, nums=[];
+for(var n=1;n<=CONFIG.total;n+=pulo)nums.push(n);
+if(CONFIG.inverter)nums.reverse();
+var fotos=[], atual=-1, carregou=false;
+function nome(n){return CONFIG.pasta+CONFIG.prefixo+String(n).padStart(CONFIG.digitos,'0')+'.'+CONFIG.extensao}
+function carregar(){
+  if(carregou)return; carregou=true;
+  nums.forEach(function(n,i){
+    var img=new Image(); img.decoding='async'; img.src=nome(n);
+    img.onload=function(){
+      if(i===0){canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;atual=-1}
+      atualizar();
+    };
+    fotos.push(img);
+  });
+}
+/* carrega os quadros quando a seção está chegando perto */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){carregar();io.disconnect()}},{rootMargin:'800px 0px'});
+  io.observe(secao);
+}else carregar();
+function desenhar(i){
+  /* se o quadro ainda não chegou, usa o mais próximo já carregado */
+  for(var d=0;d<fotos.length;d++){
+    var a=fotos[i-d], b=fotos[i+d], img=(a&&a.complete&&a.naturalWidth)?a:((b&&b.complete&&b.naturalWidth)?b:null);
+    if(img){ if(img!==atual){atual=img;ctx.drawImage(img,0,0,canvas.width,canvas.height)} return }
+  }
+}
+function progresso(){var r=secao.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+var pedido=false;
+function atualizar(){
+  pedido=false;
+  if(secao.offsetParent===null)return; /* página inicial escondida */
+  var p=progresso();
+  if(fotos.length)desenhar(Math.round(p*(fotos.length-1)));
+  faixa.style.transform='translate('+(-p*35)+'%,-50%)';
+  prog.style.width=(p*100)+'%';
+  rotulos.forEach(function(r){r.classList.toggle('on',p>=parseFloat(r.dataset.de))});
+}
+addEventListener('scroll',function(){if(!pedido){pedido=true;requestAnimationFrame(atualizar)}},{passive:true});
+addEventListener('resize',atualizar);
+addEventListener('hashchange',function(){setTimeout(atualizar,50)});
+atualizar();
+})();
+</script>
+</body></html>

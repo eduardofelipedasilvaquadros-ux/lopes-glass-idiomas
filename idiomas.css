@@ -1,0 +1,31 @@
+/* Seletor fixo, com área reservada acima da navegação. */
+body:has(.idioma:not([hidden])) { padding-top: 44px }
+.idioma {
+  position: fixed;
+  z-index: 29;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 1px 6px 1px 9px;
+  border: 1px solid #c9d9ec;
+  border-radius: 18px;
+  background: #fff;
+  color: #082653;
+  font: 600 12px/1.2 system-ui, sans-serif;
+  box-shadow: 0 2px 12px #00182d35;
+}
+.idioma img { object-fit: fill; border-radius: 2px }
+.idioma select {
+  min-height: 30px;
+  max-width: 98px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.idioma select:focus-visible { outline: 2px solid #005c94; outline-offset: 1px }
